@@ -6,11 +6,21 @@
 import '../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SomeOpaqueStruct>>
+abstract class SomeOpaqueStruct implements RustOpaqueInterface, SomeTrait {
+  String get value;
+
+  set value(String value);
+
+  @override
+  Future<String> doSomething();
+}
+
 abstract class SomeTrait {
   Future<String> doSomething();
 }
 
-class SomeNonOpaqueStruct {
+class SomeNonOpaqueStruct implements SomeTrait {
   final String value;
 
   const SomeNonOpaqueStruct({required this.value});

@@ -2,14 +2,24 @@ pub trait SomeTrait {
     fn do_something(&self) -> String;
 }
 
-// #[flutter_rust_bridge::frb(non_opaque)]
 pub struct SomeNonOpaqueStruct {
+    pub value: String,
+}
+
+#[flutter_rust_bridge::frb(opaque)]
+pub struct SomeOpaqueStruct {
     pub value: String,
 }
 
 // Implementation
 
 impl SomeTrait for SomeNonOpaqueStruct {
+    fn do_something(&self) -> String {
+        self.value.clone()
+    }
+}
+
+impl SomeTrait for SomeOpaqueStruct {
     fn do_something(&self) -> String {
         self.value.clone()
     }
